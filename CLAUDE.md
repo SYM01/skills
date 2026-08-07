@@ -57,6 +57,19 @@ npx --yes skills@latest add ./ --list
 
 Expected: every skill under `skills/` is listed with its `description`. If a skill is missing, the frontmatter is malformed or the directory is in the wrong place — fix before pushing.
 
+### Dogfooding the skills inside this repo
+
+`.claude/skills` is a symlink to `../skills`, so every skill in this repo loads as a **project skill** while working here — edits are live, no reinstall step. It's gitignored (local convenience, not part of what's published). Recreate it with:
+
+```bash
+mkdir -p .claude && ln -s ../skills .claude/skills
+```
+
+Two things to know:
+
+- **New sessions only.** Skills are discovered at session start. After adding a skill or editing frontmatter, restart the session before testing the trigger.
+- **Project scope shadows user scope.** If a skill here has the same name as one installed globally (`~/.claude/skills/`), the repo copy wins inside this directory. That's what makes testing work — but it also means you're never testing the published copy, so `--list` above stays the check that matters before pushing.
+
 ## GitHub repo metadata
 
 The `github.com/SYM01/skills` repo has its description, homepage (`https://skills.sh/SYM01/skills`), and topics already set via `gh repo edit`. If you change the README's headline phrasing or add categories of skills, update the repo description and topics to match — they're visible on the GitHub project page and on `skills.sh`.

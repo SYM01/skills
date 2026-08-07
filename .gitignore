@@ -3,3 +3,6 @@
 .idea/
 .vscode/
 node_modules/
+
+# local dogfooding: .claude/skills -> ../skills (see CLAUDE.md)
+.claude/
