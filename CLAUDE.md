@@ -68,7 +68,14 @@ mkdir -p .claude && ln -s ../skills .claude/skills
 Two things to know:
 
 - **New sessions only.** Skills are discovered at session start. After adding a skill or editing frontmatter, restart the session before testing the trigger.
-- **Project scope shadows user scope.** If a skill here has the same name as one installed globally (`~/.claude/skills/`), the repo copy wins inside this directory. That's what makes testing work — but it also means you're never testing the published copy, so `--list` above stays the check that matters before pushing.
+- **A globally installed copy of the same skill wins over the repo copy — verify which one you're testing.** Observed here (Claude Code 2.1.223): with `plan-doctor` present both at `~/.claude/skills/plan-doctor` (installed earlier via `npx skills add`) and via this repo's symlink, `/reload-skills` kept serving the **global** copy's description; edits to the repo copy did not take effect. `brainstorm`, which exists only in this repo, reloaded correctly. So before testing an edit to a skill that is also installed globally, remove or refresh the global copy:
+
+  ```bash
+  ls -la ~/.claude/skills/<name>    # is there a global copy?
+  npx --yes skills@latest remove <name>
+  ```
+
+  Don't assume the repo copy is the one under test. Check the description text you actually get back.
 
 ## GitHub repo metadata
 
