@@ -31,6 +31,7 @@ npx skills add SYM01/skills --skill plan-doctor -a claude-code -y
 | Skill | Description |
 | --- | --- |
 | [brainstorm](skills/brainstorm/SKILL.md) | **Explicit invocation only** (`/brainstorm`). Competitive multi-agent brainstorm: 3 teammates each solve the *whole* task independently, cross-review with blocking verdicts (`MUST_REJECT` / `MUST_REVISE` / `PASS`), iterate until all pass or the team converges, and the lead consolidates a rated final report. |
+| [incident-report](skills/incident-report/SKILL.md) | Bilingual (EN / 中文) self-contained HTML incident / intrusion report template (briefing deck, detailed report, timeline and kill-chain figures, PDF export), plus redaction guidance and a password-locked, watermarked per-recipient packer. |
 | [plan-doctor](skills/plan-doctor/SKILL.md) | Reviews and hardens engineering plans against a standard checklist (dependency currency, parallel execution, formatter/linter/type-check completion gate, API contracts for multi-module APIs, design tokens for UI work, task files for long plans). |
 
 ## Adding a new skill
